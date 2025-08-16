@@ -1,0 +1,76 @@
+<main>
+  <div id="app" aria-label="Task manager with glassmorphism style">
+    <h1> My Tasks</h1>
+
+    <section class="task-input-section" aria-label="Add new task">
+      <input 
+        type="text" 
+        [(ngModel)]="newTaskTitle" 
+        placeholder="Add a new task..." 
+        aria-describedby="addTaskHelper"
+        aria-label="New task input" 
+      />
+      <button class="add-task-btn" (click)="addTask()" aria-label="Add task button">+</button>
+    </section>
+
+    <nav class="filters" role="tablist" aria-label="Filter tasks">
+      <button 
+        [class.active]="filter === 'all'" 
+        (click)="setFilter('all')" 
+        role="tab" 
+        [attr.aria-selected]="filter === 'all'" 
+        tabindex="0"
+      >
+        All
+      </button>
+      <button 
+        [class.active]="filter === 'active'" 
+        (click)="setFilter('active')" 
+        role="tab" 
+        [attr.aria-selected]="filter === 'active'" 
+        tabindex="-1"
+      >
+        Active
+      </button>
+      <button 
+        [class.active]="filter === 'completed'" 
+        (click)="setFilter('completed')" 
+        role="tab" 
+        [attr.aria-selected]="filter === 'completed'" 
+        tabindex="-1"
+      >
+        Completed
+      </button>
+    </nav>
+
+    <ul class="task-list" id="taskList" aria-live="polite" aria-atomic="true">
+      <li 
+        class="task-item" 
+        *ngFor="let task of filteredTasks" 
+        [attr.id]="'task' + task.id" 
+        [attr.aria-label]="task.title"
+      >
+        <span 
+          class="task-text" 
+          [style.text-decoration]="task.completed ? 'line-through' : 'none'"
+        >
+          {{ task.title }}
+        </span>
+        <button 
+          class="task-action-btn toggle-btn" 
+          title="Mark as complete" 
+          (click)="toggleTask(task)"
+        >
+          ✔
+        </button>
+        <button 
+          class="task-action-btn delete-btn" 
+          [attr.aria-label]="'Delete ' + task.title" 
+          (click)="deleteTask(task.id!)"
+        >
+          X
+        </button>
+      </li>
+    </ul>
+  </div>
+</main>
